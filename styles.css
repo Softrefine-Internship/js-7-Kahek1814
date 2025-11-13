@@ -1,1 +1,325 @@
 /* write css here */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    box-sizing: border-box;
+}
+
+.HomeScreen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 42px;
+    background-color: rgb(0, 110, 255);
+    border-radius: 12px;
+    /* Display None */
+}
+body{
+
+}
+.HomeScreen h1 {
+    font-size: 28px;
+    color: white;
+}
+
+.HomeScreen p {
+    border-top: 1px solid white;
+    padding-top: 12px;
+    color: white;
+}
+
+.HomeScreen form {
+    padding-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+input,
+select {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid rgb(185, 185, 185);
+}
+
+input[type="submit"] {
+    border: none;
+    background-color:  white;
+    color: black;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+input[type="submit"]:hover {
+    color: white;
+    background-color: rgb(255, 0, 0);
+}
+
+input[type="submit"]:active {
+    background-color: rgb(0, 47, 255);
+}
+
+option {
+    border-radius: 18px;    
+    color: rgb(0, 110, 255);
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 100;
+}
+option:checked {
+  background-color: #007BFF;
+     color: white;
+}
+
+select:focus{
+  background-color: #ffffff;
+}
+.ErrroForAmount{
+    color:#ff3b30 ;
+    margin-top: -12px;
+    font-size: 14px;
+    font-weight: 600;
+    display: none;
+}
+/* QUestion Page */
+
+.QuestionScreen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 42px;
+    background-color: rgb(0, 110, 255);
+    border-radius: 12px;
+    /* Display None */
+
+    display: none;
+}
+.QuestionScreen h1{
+    color: rgb(255, 0, 0);
+    font-size: 18px;
+    background-color: #ffffff;
+    padding: 12px;
+    border-radius: 12px;
+}
+button{
+    margin-top: 18px;
+    border: none;
+    padding: 5px 8px;
+    border-radius: 8px;
+    font-weight: 900;
+    box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
+    scale: 1.05;
+}
+button:hover{
+    scale: 1.1;
+}
+button:active{
+    scale: 1;
+}
+.quit{
+    background-color:#ff3b30;
+    color: white;
+}
+.submit{
+    color: rgb(0, 0, 0);
+    background-color: rgb(255, 255, 0);
+}
+.buttonContainer{
+    display: flex;
+    justify-content: space-between;
+}
+.question{
+    color: white;
+    font-weight: 300;
+    margin-top: 42px;
+    margin-bottom: 42px;
+}
+
+.option input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background-color: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.option input[type="radio"]:checked {
+  background-color: #ffffff;
+  border-color: #ffffff;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  background-color: rgba(255,255,255,0.1);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.option:hover {
+  background-color: rgba(255,255,255,0.2);
+  scale: 1.02;
+}
+
+.option.correct {
+  background-color: #4caf50 !important;
+  color: white;
+  border: 2px solid #4caf50;
+}
+
+.option.wrong {
+  background-color: #ff3b30 !important;
+  color: white;
+  border: 2px solid #ff3b30;
+}
+.top-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  margin-bottom: 12px;
+  color: white;
+  font-weight: 600;
+}
+
+.timer {
+  background-color: rgba(255, 255, 255, 0.2);
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.score-display {
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+/*  ---------------------------------------------*/
+.ResultScreen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: linear-gradient(145deg, rgb(0, 110, 255), rgb(0, 60, 190));
+    padding: 52px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    display: none;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    animation: fadeInScale 0.7s ease forwards;
+}
+
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.ResultScreen h1 {
+    font-size: 32px;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+    text-shadow: 0 3px 10px rgba(255, 255, 255, 0.3);
+    animation: fadeDown 0.6s ease;
+}
+
+@keyframes fadeDown {
+    0% {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.result-box {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    line-height: 2;
+    font-weight: 600;
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+    animation: bounceUp 0.8s ease;
+}
+
+@keyframes bounceUp {
+    0% {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    60% {
+        transform: translateY(-10px);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.result-box p {
+    font-size: 18px;
+    margin: 8px 0;
+    transition: transform 0.3s ease;
+}
+
+.result-box p:hover {
+    transform: scale(1.05);
+    color: #ffeb3b;
+}
+
+.play-again {
+    background: white;
+    color: rgb(0, 110, 255);
+    font-weight: 900;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    animation: glowIn 1s ease infinite alternate;
+}   
+
+@keyframes glowIn {
+    from {
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    }
+    to {
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
+    }
+}
+
+.play-again:hover {
+    background-color: #00ff88;
+    color: #002c7a;
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #00ff88;
+}
+
+.play-again:active {
+    transform: scale(0.98);
+    box-shadow: 0 0 10px #00ff88;
+}

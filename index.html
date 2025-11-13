@@ -1,13 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles.css">
     <script defer src="script.js"></script>
-    <title>Document</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <title>Question Ans!</title>
 </head>
+
 <body>
-    
+
+    <section class="HomeScreen section">
+        <h1>Welcome To The QuizzBizz!</h1>
+        <p>Select the Preferd Thing From Below And Give Quiz!</p>
+
+        <form action="" class="form">
+            <input type="number" name="amount" placeholder="How Many Question">
+            <span class="ErrroForAmount">*Error</span>
+            <select name="category" class="Catagory">
+                <option value="">Select Catagory</option>
+            </select>
+            <select name="type">
+                <option value="">Select Type Of Question</option>
+                <option value="multiple">MCQ</option>
+                <option value="boolean">TRUE | FALSE</option>
+            </select>
+
+            <select name="difficulty" id="">
+                <option value="">Select difficulty</option>
+                <option value="hard">Hard</option>
+                <option value="medium">Medium</option>
+                <option value="easy">Uff Uff Easy!</option>
+            </select>
+
+            <input type="submit" value="Let's Give QUIZZ!">
+        </form>
+    </section>
+
+    <section class="QuestionScreen">
+
+        <h1 class="QuestionScreenTittle">Qestion <span class="CurrentQuestion"> 0 </span>/<span class="TotalQuestion">
+                10 </span></h1>
+        <div class="top-info">
+            <div class="timer">⏱ <span class="time">00:00</span></div>
+            <div class="score-display">Score: <span class="score">0</span></div>
+        </div>
+        <div class="QuestionContainerWithMCQ">
+            <h3 class="question">In Heroes of the Storm, the Cursed Hollow map gimmick requires players to kill the
+                undead to curse the enemy team.</h3>
+            <form class="quiz-form">
+                <div class="option">
+                    <input type="radio" name="fruit" id="apple" value="apple">
+                    <label for="apple">Apple</label>
+                </div>
+
+                <div class="option">
+                    <input type="radio" name="fruit" id="banana" value="banana">
+                    <label for="banana">Banana</label>
+                </div>
+
+                <div class="option">
+                    <input type="radio" name="fruit" id="cherry" value="cherry">
+                    <label for="cherry">Cherry</label>
+                </div>
+            </form>
+
+
+        </div>
+
+        <div class="buttonContainer">
+            <button class="quit">QUIT</button>
+            <Button class="submit">SKIP</Button>
+        </div>
+    </section>
+       <section class="ResultScreen">
+        <h1 class="result-title">🎉 Quiz Completed!</h1>
+        <div class="result-box">
+            <p>Total Questions: <span class="totalQ">0</span></p>
+            <p>Correct Answers: <span class="correctQ">0</span></p>
+            <p>Total Time: <span class="totalTime">00:00</span></p>
+            <p>Average Time per Question: <span class="avgTime">00:00</span></p>
+        </div>
+        <button class="play-again">Play Again</button>
+    </section>
 </body>
+
 </html>
