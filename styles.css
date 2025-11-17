@@ -1,4 +1,4 @@
-/* write css here */
+/* ---------------- GLOBAL ---------------- */
 * {
     margin: 0;
     padding: 0;
@@ -6,320 +6,282 @@
     box-sizing: border-box;
 }
 
-.HomeScreen {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    padding: 42px;
-    background-color: rgb(0, 110, 255);
-    border-radius: 12px;
-    /* Display None */
+body {
+    background: linear-gradient(240deg, #ffffff, #0048ff);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
-body{
 
-}
-.HomeScreen h1 {
-    font-size: 28px;
+/* ---- Universal Card Style for All Screens ---- */
+.HomeScreen,
+.QuestionScreen,
+.ResultScreen {
+    width: 420px;
+    max-width: 90%;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    padding: 38px 32px;
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
     color: white;
+    display: none;
+    animation: fadeSmooth 0.4s ease forwards;
+}
+
+.HomeScreen { display: block; } /* Show only home screen first */
+
+@keyframes fadeSmooth {
+    0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------------- HOME SCREEN ---------------- */
+.HomeScreen h1 {
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 14px;
 }
 
 .HomeScreen p {
-    border-top: 1px solid white;
-    padding-top: 12px;
-    color: white;
+    opacity: 0.85;
+    text-align: center;
+    padding-top: 10px;
+    border-top: solid 1px rgba(255, 255, 255, 0.3);
 }
 
 .HomeScreen form {
-    padding-top: 28px;
+    margin-top: 26px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 15px;
 }
 
 input,
 select {
-    padding: 8px;
-    border-radius: 8px;
-    border: 1px solid rgb(185, 185, 185);
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 12px;
+  
+    border: none;
+    outline: none;
+    
+}
+
+select option {
+    color: black;
 }
 
 input[type="submit"] {
-    border: none;
-    background-color:  white;
-    color: black;
-    font-size: 18px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
-}
-input[type="submit"]:hover {
-    color: white;
-    background-color: rgb(255, 0, 0);
-}
-
-input[type="submit"]:active {
-    background-color: rgb(0, 47, 255);
-}
-
-option {
-    border-radius: 18px;    
-    color: rgb(0, 110, 255);
-    padding: 12px;
-    font-size: 14px;
-    font-weight: 100;
-}
-option:checked {
-  background-color: #007BFF;
-     color: white;
-}
-
-select:focus{
-  background-color: #ffffff;
-}
-.ErrroForAmount{
-    color:#ff3b30 ;
-    margin-top: -12px;
-    font-size: 14px;
-    font-weight: 600;
-    display: none;
-}
-/* QUestion Page */
-
-.QuestionScreen {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    padding: 42px;
-    background-color: rgb(0, 110, 255);
-    border-radius: 12px;
-    /* Display None */
-
-    display: none;
-}
-.QuestionScreen h1{
-    color: rgb(255, 0, 0);
-    font-size: 18px;
-    background-color: #ffffff;
-    padding: 12px;
-    border-radius: 12px;
-}
-button{
-    margin-top: 18px;
-    border: none;
-    padding: 5px 8px;
-    border-radius: 8px;
+    background: #00ffae;
+    color: #00345b;
     font-weight: 900;
-    box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
-    scale: 1.05;
+    cursor: pointer;
+    transition: 0.3s;
+    border: none;
 }
-button:hover{
-    scale: 1.1;
+
+input[type="submit"]:hover {
+    background: #00d48a;
+    transform: scale(1.05);
 }
-button:active{
-    scale: 1;
+
+/* Error message */
+.ErrroForAmount {
+    color: #ff5b5b;
+    font-weight: 600;
+    font-size: 14px;
+    display: none;
 }
-.quit{
-    background-color:#ff3b30;
-    color: white;
+
+/* ---------------- QUESTION SCREEN ---------------- */
+.QuestionScreen h1 {
+    background: white;
+    color: #0057ff;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 18px;
+    text-align: center;
+    font-weight: 800;
 }
-.submit{
-    color: rgb(0, 0, 0);
-    background-color: rgb(255, 255, 0);
-}
-.buttonContainer{
+
+.top-info {
     display: flex;
     justify-content: space-between;
-}
-.question{
-    color: white;
-    font-weight: 300;
-    margin-top: 42px;
-    margin-bottom: 42px;
+    margin-top: 20px;
+    font-size: 15px;
+    font-weight: 600;
 }
 
-.option input[type="radio"] {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 18px;
-  height: 18px;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  background-color: transparent;
-  cursor: pointer;
-  position: relative;
-  transition: all 0.2s ease;
+.timer,
+.score-display {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 12px;
+    border-radius: 10px;
 }
 
-.option input[type="radio"]:checked {
-  background-color: #ffffff;
-  border-color: #ffffff;
+.question {
+    margin: 32px 0;
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: 400;
 }
 
+/* ---- Options ---- */
 .option {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: white;
-  background-color: rgba(255,255,255,0.1);
-  padding: 8px 12px;
-  border-radius: 8px;
-  margin-top: 10px;
-  transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 12px 14px;
+    border-radius: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: 0.28s ease;
 }
 
 .option:hover {
-  background-color: rgba(255,255,255,0.2);
-  scale: 1.02;
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.03);
 }
 
+.option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    appearance: none;
+    border-radius: 50%;
+    border: 2px solid white;
+}
+
+.option input[type="radio"]:checked {
+    background: white;
+}
+
+/* Correct / Wrong */
 .option.correct {
-  background-color: #4caf50 !important;
-  color: white;
-  border: 2px solid #4caf50;
+    background: #2ecc71 !important;
+    border-left: 5px solid #1da85a;
 }
 
 .option.wrong {
-  background-color: #ff3b30 !important;
-  color: white;
-  border: 2px solid #ff3b30;
-}
-.top-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 12px;
-  margin-bottom: 12px;
-  color: white;
-  font-weight: 600;
+    background: #ff3b30 !important;
+    border-left: 5px solid #d62b22;
 }
 
-.timer {
-  background-color: rgba(255, 255, 255, 0.2);
-  padding: 6px 12px;
-  border-radius: 8px;
+/* ---- Buttons ---- */
+.buttonContainer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
 }
 
-.score-display {
-  background-color: rgba(0, 0, 0, 0.2);
-  padding: 6px 12px;
-  border-radius: 8px;
+button {
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.25s ease;
 }
-/*  ---------------------------------------------*/
-.ResultScreen {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0.9);
-    background: linear-gradient(145deg, rgb(0, 110, 255), rgb(0, 60, 190));
-    padding: 52px;
-    border-radius: 20px;
-    text-align: center;
+
+.quit {
+    background: #ff3b30;
     color: white;
-    display: none;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-    opacity: 0;
-    animation: fadeInScale 0.7s ease forwards;
 }
 
-@keyframes fadeInScale {
-    0% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.7);
-    }
-    100% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-    }
+.quit:hover {
+    transform: scale(1.05);
 }
 
-.ResultScreen h1 {
-    font-size: 32px;
-    margin-bottom: 24px;
-    letter-spacing: 1px;
-    text-shadow: 0 3px 10px rgba(255, 255, 255, 0.3);
-    animation: fadeDown 0.6s ease;
+.submit {
+    background: #ffd700;
+    color: black;
 }
 
-@keyframes fadeDown {
-    0% {
-        transform: translateY(-20px);
-        opacity: 0;
-    }
-    100% {
-        transform: translateY(0);
-        opacity: 1;
-    }
+.submit:hover {
+    transform: scale(1.05);
 }
 
+/* ---------------- RESULT SCREEN ---------------- */
+.ResultScreen {
+    animation: fadeSmooth 0.5s ease forwards;
+}
+
+.result-title {
+    font-size: 28px;
+    text-align: center;
+    font-weight: 900;
+    margin-bottom: 26px;
+}
+
+/* ---- Stats Box ---- */
 .result-box {
-    background: rgba(255, 255, 255, 0.15);
-    padding: 24px;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 22px;
     border-radius: 16px;
-    margin-bottom: 30px;
-    line-height: 2;
-    font-weight: 600;
-    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
-    animation: bounceUp 0.8s ease;
+    margin-bottom: 26px;
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.2);
+    animation: slideStats 0.5s ease;
 }
 
-@keyframes bounceUp {
-    0% {
-        transform: translateY(30px);
-        opacity: 0;
-    }
-    60% {
-        transform: translateY(-10px);
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(0);
-    }
+@keyframes slideStats {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
 }
 
 .result-box p {
     font-size: 18px;
-    margin: 8px 0;
-    transition: transform 0.3s ease;
+    padding: 8px 0;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: solid 1px rgba(255, 255, 255, 0.2);
 }
 
-.result-box p:hover {
-    transform: scale(1.05);
-    color: #ffeb3b;
+.result-box p:last-child {
+    border-bottom: none;
 }
 
+.result-box span {
+    color: #0400ff;
+    
+    border-radius: 18px;
+    font-weight: 600;
+}
+
+/* ---- Play Again ---- */
 .play-again {
-    background: white;
-    color: rgb(0, 110, 255);
-    font-weight: 900;
-    border: none;
-    padding: 14px 32px;
+    width: 100%;
+    background: #00ffae;
+    color: #00345b;
+    padding: 14px;
     border-radius: 12px;
-    cursor: pointer;
     font-size: 18px;
-    transition: all 0.3s ease, box-shadow 0.3s ease;
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-    animation: glowIn 1s ease infinite alternate;
-}   
-
-@keyframes glowIn {
-    from {
-        box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
-    }
-    to {
-        box-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
-    }
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.3s;
+    border: none;
 }
 
 .play-again:hover {
-    background-color: #00ff88;
-    color: #002c7a;
-    transform: scale(1.08);
-    box-shadow: 0 0 25px #00ff88;
+    background: #00d48a;
+    transform: scale(1.05);
 }
 
-.play-again:active {
-    transform: scale(0.98);
-    box-shadow: 0 0 10px #00ff88;
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 480px) {
+    .HomeScreen,
+    .QuestionScreen,
+    .ResultScreen {
+        padding: 28px 20px;
+    }
+
+    .question {
+        font-size: 16px;
+    }
+
+    .result-title {
+        font-size: 24px;
+    }
 }
